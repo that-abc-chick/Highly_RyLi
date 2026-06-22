@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Highly RyLi Farm &amp; Fishery — Community Food Access, Pomona Park FL</title>
+  <meta name="description" content="Regenerative agriculture and community food access in Pomona Park, Florida. From our hands to your homes. From our hearts to your table." />
+  <meta property="og:title" content="Highly RyLi Farm &amp; Fishery — Community Food Access" />
+  <meta property="og:description" content="Regenerative agriculture and community food access in Pomona Park, Florida. From our hands to your homes." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ================================================================
+       THEME — change all your values here, nowhere else needed
+    ================================================================ */
+    :root {
+      --bg:       #111111;
+      --surface:  #1c1c1c;
+      --text:     #f0ebe3;
+      --muted:    #787878;
+      --accent:   #c8860a;
+      --border:   #2a2a2a;
+
+      --font-display: Georgia, 'Times New Roman', serif;
+      --font-body:    system-ui, -apple-system, sans-serif;
+
+      --max-width: 960px;
+      --gap: 2rem;
+    }
+
+    /* ================================================================
+       RESET
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ================================================================
+       LAYOUT
+    ================================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .section     { padding: 5rem 0; }
+    .divider     { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .eyebrow     {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ================================================================
+       NAV
+    ================================================================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: normal;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .nav-links            { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a          { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover    { color: var(--text); text-decoration: none; }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    .hero { padding: 8rem 0 5rem; }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 9vw, 6.5rem);
+      font-weight: normal;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-descriptor {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ================================================================
+       BUTTONS
+    ================================================================ */
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      transition: background 0.18s, color 0.18s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+    .btn-primary              { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover        { background: transparent; color: var(--accent); }
+
+    /* ================================================================
+       WORK GRID
+    ================================================================ */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--gap);
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Color tile placeholder — replace the whole div with an <img> when ready */
+    .work-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+
+    .work-info          { padding: 1.25rem; }
+    .work-title         { font-family: var(--font-display); font-size: 1.1rem; font-weight: normal; margin-bottom: 0.4rem; }
+    .work-desc          { font-size: 0.875rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .work-link          { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ================================================================
+       CONTACT
+    ================================================================ */
+    .contact          { text-align: center; }
+    .contact-heading  {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5vw, 3rem);
+      font-weight: normal;
+      margin-bottom: 1rem;
+    }
+    .contact-sub      { color: var(--muted); max-width: 480px; margin: 0 auto 2rem; font-size: 1rem; }
+    .contact-email    {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-top: 1.5rem;
+    }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer            { padding: 2rem 0; border-top: 1px solid var(--border); }
+    .footer-inner     { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy      { font-size: 0.8rem; color: var(--muted); }
+    .footer-links     { display: flex; gap: 1.25rem; list-style: none; }
+    .footer-links a   { font-size: 0.8rem; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 600px) {
+      .work-grid  { grid-template-columns: 1fr; }
+      .nav-links  { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ================================================================
+       NAV
+  ================================================================ -->
+  <nav>
+    <div class="container nav-inner">
+      <span class="nav-name">Highly RyLi</span>
+      <ul class="nav-links">
+        <li><a href="#work">The Farm</a></li>
+        <li><a href="#contact">Get Involved</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <section class="hero">
+    <div class="container">
+
+      <p class="eyebrow">Pomona Park, Florida &nbsp;·&nbsp; Regenerative Agriculture &nbsp;·&nbsp; Community Food Access</p>
+
+      <h1 class="hero-name">Highly RyLi</h1>
+
+      <p class="hero-descriptor">
+        Our community food resource mission.<br />
+        From our hands to your homes.<br />
+        From our hearts to your table.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Join the Community</a>
+        <a href="#work"    class="btn">See What We're Building</a>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ================================================================
+       WORK / THE FARM
+  ================================================================ -->
+  <section id="work" class="section">
+    <div class="container">
+
+      <p class="eyebrow">What We're Building</p>
+
+      <div class="work-grid">
+
+        <!-- ── THE BLESSING BOX ──────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the blessing box when ready -->
+          <div class="work-placeholder" style="background: #3a2e1e;">[ image — blessing box ]</div>
+          <div class="work-info">
+            <h2 class="work-title">The Blessing Box</h2>
+            <p class="work-desc">Rye's mutual aid network has been feeding Pomona Park since 2025. This farm is what happens when you build real infrastructure around something that already works.</p>
+          </div>
+        </div>
+
+        <!-- ── PRODUCE STAND ──────────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the produce stand when ready -->
+          <div class="work-placeholder" style="background: #1a3a20;">[ image — produce stand ]</div>
+          <div class="work-info">
+            <h2 class="work-title">The Produce Stand</h2>
+            <p class="work-desc">Fresh, locally grown produce available to the Pomona Park community. What we grow, we share. No one goes without.</p>
+          </div>
+        </div>
+
+        <!-- ── TILAPIA AQUAPONICS ─────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the aquaponics system when ready -->
+          <div class="work-placeholder" style="background: #1e3040;">[ image — aquaponics ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Tilapia Aquaponics</h2>
+            <p class="work-desc">Closed-loop water systems that grow fish and plants together — protein and produce with nothing wasted.</p>
+          </div>
+        </div>
+
+        <!-- ── FRENCH BLACK COPPER MARANS ────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the chickens or eggs when ready -->
+          <div class="work-placeholder" style="background: #3a1e2d;">[ image — marans ]</div>
+          <div class="work-info">
+            <h2 class="work-title">French Black Copper Marans</h2>
+            <p class="work-desc">Heritage breed chickens producing some of the darkest, richest eggs you've ever cracked open.</p>
+          </div>
+        </div>
+
+        <!-- ── KIKO GOATS ─────────────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the goats when ready -->
+          <div class="work-placeholder" style="background: #2d3a1e;">[ image — kiko goats ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Registered Kiko Goats</h2>
+            <p class="work-desc">Hardy, low-maintenance meat goats bred for Florida heat. Brush clearers. Community protein. Built to last.</p>
+          </div>
+        </div>
+
+        <!-- ── HIGHLAND COWS ───────────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the highland cows when ready -->
+          <div class="work-placeholder" style="background: #2a3520;">[ image — highland cows ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Scottish Highland Cattle</h2>
+            <p class="work-desc">Cold-hardy and gentle, Highland cattle thrive on rough pasture with minimal input. Grass-fed beef and raw milk for a community that deserves both.</p>
+          </div>
+        </div>
+
+        <!-- ── FEEDER CULTURES ─────────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the feeder cultures when ready -->
+          <div class="work-placeholder" style="background: #1a2a35;">[ image — feeder cultures ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Feeder Cultures</h2>
+            <p class="work-desc">Crickets, brine shrimp, and blackworms — living food that feeds the fish, funds the operation, and closes the nutrient loop. Every culture feeds the next cycle.</p>
+          </div>
+        </div>
+
+        <!-- ── SOCIETY BETTA MICRO-FISHERY ───────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the betta setup when ready -->
+          <div class="work-placeholder" style="background: #2a1e3a;">[ image — bettas ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Society Betta Micro-Fishery</h2>
+            <p class="work-desc">A self-sustaining breeding program that funds the farm and keeps the ecosystem loop closed.</p>
+          </div>
+        </div>
+
+        <!-- ── AXOLOTLS ───────────────────────────────────────────── -->
+        <div class="work-card">
+          <!-- CHANGE: replace with a photo of the axolotls when ready -->
+          <div class="work-placeholder" style="background: #1e2a3a;">[ image — axolotls ]</div>
+          <div class="work-info">
+            <h2 class="work-title">Axolotls</h2>
+            <p class="work-desc">A specialty breeding program for one of the most remarkable animals on earth. Captivating, community-beloved, and a revenue stream that keeps the mission funded.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ================================================================
+       CONTACT / GET INVOLVED
+  ================================================================ -->
+  <section id="contact" class="section contact">
+    <div class="container">
+
+      <h2 class="contact-heading">Get in Early. Stay Connected.</h2>
+
+      <p class="contact-sub">
+        We're building a community food system in one of Florida's most underserved
+        rural areas. Sign up for updates as we break ground — or support the build directly.
+        Every name on the list matters.
+      </p>
+
+      <!-- CHANGE: replace href with your donation link (Ko-fi, PayPal, Stripe, etc.) when ready -->
+      <a href="#" class="btn btn-primary">Support the Farm</a>
+
+      <!-- CHANGE: replace with your public contact email -->
+      <a href="mailto:hello@highlyryli.com" class="contact-email">hello@highlyryli.com</a>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Highly RyLi Farm &amp; Fishery. Pomona Park, Florida.</p>
+      <ul class="footer-links">
+        <!-- CHANGE: add your real social URLs -->
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+</body>
+</html>
